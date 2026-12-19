@@ -183,7 +183,7 @@ describe("standalone persistence action", () => {
   test("runs the compiled action on Node.js 26 without Pi or checkout", () => {
     expect(manifest).toContain("using: composite")
     expect(manifest).toMatch(/uses: actions\/setup-node@\S+/)
-    expect(manifest).toContain("node-version: 26")
+    expect(manifest).toContain("node-version: ^26.15.1")
     expect(manifest).toContain('run: node "$GITHUB_ACTION_PATH/../dist/persist-auth.js"')
     expect(manifest).not.toMatch(/npm install|actions\/checkout@|pi-coding-agent|outputs:/)
     const setup = manifest.slice(0, manifest.indexOf("      env:"))

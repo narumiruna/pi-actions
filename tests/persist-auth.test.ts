@@ -222,7 +222,7 @@ test("manifest sets Node.js 26 and runs only the standalone entry point", () => 
   const manifest = readFileSync(resolve("persist-auth/action.yml"), "utf8")
   expect(manifest).toMatch(/using: composite/)
   expect(manifest).toMatch(/uses: actions\/setup-node@/)
-  expect(manifest).toMatch(/node-version: ["']?26["']?(?:\s|$)/)
+  expect(manifest).toMatch(/node-version: ["']?\^26\.15\.1["']?(?:\s|$)/)
   expect(manifest.match(/^\s+uses:/gm)).toHaveLength(1)
   expect(manifest.match(/^\s+run:/gm)).toHaveLength(1)
   expect(manifest).toContain('run: node "$GITHUB_ACTION_PATH/../dist/persist-auth.js"')
